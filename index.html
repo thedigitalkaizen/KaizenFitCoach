@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaizen Fit Coach: client app for fitness coaches</title>
+<meta name="description" content="Give every client a branded app for meals, workouts and progress photos, and see who is on track from one screen. Runs in your own Google account. From ₹999 a month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0f1012; --ink2: #3a3d44; --muted: #6b707b; --line: #e6e7ea; --soft: #f2f3f5; --blue: #1d6cff; --blue-soft: #e8f0ff; --navy: #0d2f86; --black: #111214; --green: #12b76a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.6 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.mark { width: 30px; height: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.mark i { background: var(--blue); border-radius: 50% 50% 50% 4px; } .mark i:nth-child(2) { border-radius: 50% 50% 4px 50%; } .mark i:nth-child(3) { border-radius: 50% 4px 50% 50%; } .mark i:nth-child(4) { border-radius: 4px 50% 50% 50%; }
+nav { display: flex; gap: 22px; font-size: 14px; font-weight: 600; color: var(--ink2); }
+nav a { text-decoration: none; }
+nav a:hover { color: var(--blue); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 13px 22px; font-weight: 700; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; }
+.btn.blue { background: var(--blue); color: #fff; }
+.btn.blue:hover { background: #0f5de8; }
+.btn.line { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.sm { padding: 9px 16px; font-size: 14px; }
+h1, h2, h3 { letter-spacing: -.035em; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 800; }
+h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; }
+h3 { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+.lead { font-size: 18px; color: var(--ink2); max-width: 560px; }
+.eyebrow { font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 12px; }
+section { padding: 88px 0; }
+.hero { padding: 64px 0 40px; background: linear-gradient(180deg, #f4f7ff 0%, #fff 100%); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 18px; }
+.proof { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.proof span { display: inline-flex; align-items: center; gap: 6px; }
+.proof svg { color: var(--green); }
+.shots { position: relative; }
+.shots .desk { aspect-ratio: 1366 / 980; object-fit: cover; object-position: top left; width: 100%; border-radius: 18px; box-shadow: 0 40px 80px -40px rgba(13,47,134,.45), 0 0 0 1px var(--line); }
+.shots .phone { position: absolute; right: -10px; bottom: -36px; width: 34%; border-radius: 26px; border: 6px solid var(--black); box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+.card { background: var(--soft); border-radius: 22px; padding: 26px; }
+.card p { color: var(--ink2); margin: 10px 0 0; font-size: 15px; }
+.ico { width: 42px; height: 42px; border-radius: 12px; background: #fff; display: grid; place-items: center; color: var(--blue); margin-bottom: 16px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.split + .split { margin-top: 88px; }
+.split ul { padding: 0; margin: 20px 0 0; list-style: none; display: grid; gap: 12px; }
+.split li { display: flex; gap: 10px; color: var(--ink2); }
+.split li svg { color: var(--blue); flex: none; margin-top: 4px; }
+.split img { border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(15,16,18,.35), 0 0 0 1px var(--line); }
+.split .narrow { max-width: 380px; margin: 0 auto; }
+.dark { background: var(--black); color: #fff; }
+.dark .lead, .dark p { color: rgba(255,255,255,.72); }
+.dark .card { background: rgba(255,255,255,.06); }
+.dark .ico { background: rgba(255,255,255,.1); color: #8fb3ff; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; counter-reset: s; }
+.steps .card { counter-increment: s; }
+.steps .card::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; margin-bottom: 14px; }
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; align-items: stretch; }
+.price { border: 1.5px solid var(--line); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; }
+.price.pop { border-color: var(--blue); box-shadow: 0 30px 60px -30px rgba(29,108,255,.45); position: relative; }
+.price.pop::after { content: 'Most coaches pick this'; position: absolute; top: -13px; left: 28px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.amt { font-size: 42px; font-weight: 800; letter-spacing: -.04em; margin: 14px 0 0; }
+.amt small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.per { color: var(--muted); font-size: 14px; }
+.price ul { list-style: none; padding: 0; margin: 20px 0 26px; display: grid; gap: 10px; font-size: 15px; color: var(--ink2); flex: 1; }
+.price li { display: flex; gap: 9px; }
+.price li svg { color: var(--green); flex: none; margin-top: 4px; }
+.toggle { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 4px; margin-top: 24px; }
+.toggle button { border: 0; background: none; padding: 8px 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: var(--ink2); }
+.toggle button.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.note { font-size: 14px; color: var(--muted); margin-top: 18px; }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+details summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-size: 17px; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: '+'; font-size: 22px; line-height: 1; color: var(--muted); }
+details[open] summary::after { content: '–'; }
+details p { color: var(--ink2); margin: 10px 0 0; }
+.faq { max-width: 780px; margin: 36px auto 0; }
+.final { background: var(--blue); color: #fff; border-radius: 32px; padding: 56px 40px; text-align: center; }
+.final .lead { color: rgba(255,255,255,.85); margin: 14px auto 28px; }
+.final .btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
+.final .btn.white { background: #fff; color: var(--blue); }
+footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.center { text-align: center; }
+.frame { border-radius: 22px; box-shadow: 0 40px 80px -40px rgba(13,47,134,.45), 0 0 0 1px var(--line); overflow: hidden; background: #fff; }
+.frame img { width: 100%; }
+.crop { aspect-ratio: 1366 / 1040; object-fit: cover; object-position: top left; }
+.monitor { background: linear-gradient(180deg, #fff 0%, #f4f7ff 100%); }
+.mon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 36px 0 40px; }
+.mon-grid .card { background: #fff; box-shadow: 0 0 0 1px var(--line); padding: 20px; }
+.mon-grid b { display: block; font-size: 16px; letter-spacing: -.01em; }
+.mon-grid p { margin: 6px 0 0; font-size: 14px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+.center .lead { margin: 14px auto 0; }
+@media (max-width: 900px) {
+  nav { display: none; }
+  .hero-grid, .split { grid-template-columns: 1fr; gap: 36px; }
+  .split .txt { order: -1; }
+  .grid3, .steps, .prices { grid-template-columns: 1fr; }
+  .mon-grid { grid-template-columns: 1fr 1fr; }
+  section { padding: 64px 0; }
+  .shots .phone { right: 0; }
+  .final { padding: 44px 22px; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i><i></i></span>Kaizen Fit Coach</a>
+  <nav><a href="#monitor">Monitoring</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#privacy">Your data</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn blue sm" href="#contact">Book a free demo</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">For personal trainers, online coaches and gyms</div>
+    <h1>See how every client is really doing.</h1>
+    <p class="lead" style="margin-top:20px">Clients log their meals, workouts, weight and photos in an app with your name and logo. You get one screen that shows who's on track, who missed workouts and who's gone quiet, so you stop chasing WhatsApp messages.</p>
+    <div class="cta"><a class="btn blue" href="#contact">Book a free demo</a><a class="btn line" href="#pricing">See pricing</a></div>
+    <div class="proof">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Clients need no Google account</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Data stays in your Google account</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Set up for you in a day</span>
+    </div>
+  </div>
+  <div class="shots">
+    <img class="desk" src="img/coach-overview.jpg" alt="Coach dashboard: weekly adherence, a Needs attention list and each client's performance" width="1366" height="1240">
+    <img class="phone" src="img/client-phone.jpg" alt="A client's daily overview on a phone" width="390" height="844">
+  </div>
+</div></section>
+
+<section id="monitor" class="monitor"><div class="wrap">
+  <div class="center"><div class="eyebrow">Client monitoring</div><h2>Every client's performance, on one screen</h2><p class="lead">Open the app in the morning and you know exactly who needs a message today.</p></div>
+  <div class="mon-grid">
+    <div class="card"><b>Adherence, day by day</b><p><span class="dot" style="background:#1d6cff"></span>A square for each of the last 7 days shows how much of their plan the client did.</p></div>
+    <div class="card"><b>Workouts done vs planned</b><p>For example 5 / 6 this week, with missed sessions shown in red.</p></div>
+    <div class="card"><b>Weight and body change</b><p>Current weight and the change since they started, plus waist and other measurements.</p></div>
+    <div class="card"><b>Needs attention</b><p>Missed workouts, no activity for 3+ days, and photos waiting for your review.</p></div>
+  </div>
+  <div class="frame"><img src="img/coach-overview.jpg" alt="Clients overview: per-client adherence for the last 7 days, workouts done, weight change and alerts" width="1366" height="1240" loading="lazy"></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="center"><div class="eyebrow">Everything a coaching business needs</div><h2>Built for how coaching actually works</h2><p class="lead">Each client gets a plan you set. They tick off their day, and you review it.</p></div>
+  <div class="grid3">
+    <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M2 11v2M22 11v2"/></svg></div><h3>Workouts, set by set</h3><p>Clients log weight and reps for every set. Last session's numbers are filled in, and the app suggests +2.5 kg only when they hit every rep.</p></div>
+    <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v3"/></svg></div><h3>Meal photos checked against the plan</h3><p>Clients snap a meal. You see the photo next to the meal you planned and mark it Matches plan, Partly or Off plan.</p></div>
+    <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg></div><h3>Transformation photos</h3><p>Front, side and back photos with a before-and-after slider, alongside weight and measurement charts.</p></div>
+    <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h3>Alerts that find who's slipping</h3><p>Missed workouts, clients who've gone quiet, and photos waiting for you, all in one list on your home screen.</p></div>
+    <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M8 10l4 1 4-1M9 21l3-7 3 7"/></svg></div><h3>Muscle map</h3><p>A body map shows which muscles each client trained this week, so gaps in their programme are easy to spot.</p></div>
+    <div class="card"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></svg></div><h3>Your brand, not ours</h3><p>Your business name, logo and colour on every screen, including the sign-in page your clients see.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="split">
+    <img src="img/client-workout.jpg" alt="Workout card with one row per set, tick boxes and a personal record badge" class="narrow" width="334" height="796" loading="lazy">
+    <div class="txt">
+      <div class="eyebrow">For your clients</div>
+      <h2>A workout screen they'll actually use at the gym</h2>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tick each set. A rest timer starts on its own and beeps when it's time to go.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Last session's numbers are shown next to each exercise.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A personal record pops up when they beat their best.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>73 exercises built in, each tagged with muscles and equipment. You can add your own.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Works on any phone browser and can be added to the home screen.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="split">
+    <div class="txt">
+      <div class="eyebrow">For you</div>
+      <h2>Open any client to see the details</h2>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Their day: which meals, habits and workout they've done, calories and protein against target, water, and the muscles they trained.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Their progress: weight and measurement charts, 14 days of calories, food-rule compliance and transformation photos.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Today's and this week's completion, weight change and last activity for each client.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Edit each client's meals, meal options, workout split, habits and food rules in simple tables.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>New clients start from your template plan. Plan changes apply from tomorrow; past days are never rewritten.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Send feedback with action items, and see when the client has read it.</li>
+      </ul>
+    </div>
+    <div class="frame"><img class="crop" src="img/coach-client.jpg" alt="Coach viewing one client's day: weekly adherence, workout, calories and plan" width="1366" height="1500" loading="lazy"></div>
+  </div>
+  <div class="split">
+    <div class="frame"><img src="img/coach-progress.jpg" alt="Client progress: weight down 2.3 kg, waist down 4 cm, weight chart and calories for 14 days" width="1366" height="1000" loading="lazy"></div>
+    <div class="txt">
+      <div class="eyebrow">Results you can show</div>
+      <h2>Proof that your coaching works</h2>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weight, waist, chest, arm, hip, thigh and body-fat changes, as numbers and as a chart.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Front, side and back photos by month, with a before-and-after slider.</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Strength progress for every exercise: best weight and estimated one-rep max.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="dark" id="how"><div class="wrap">
+  <div class="center"><div class="eyebrow" style="color:#8fb3ff">How it works</div><h2>Running in a day. No app store, no developer.</h2></div>
+  <div class="steps">
+    <div class="card"><h3>We set it up in your Google account</h3><p>You get your own copy with your name, logo and colour, plus your own link. Takes about 15 minutes on a call.</p></div>
+    <div class="card"><h3>You invite clients</h3><p>Send a link on WhatsApp. The client sets a PIN and they're in. No Google account and nothing to download.</p></div>
+    <div class="card"><h3>They log, you review</h3><p>Clients tick off meals, sets and habits. You see it all, review photos and send feedback.</p></div>
+  </div>
+</div></section>
+
+<section id="privacy"><div class="wrap split">
+  <div>
+    <div class="eyebrow">Your data</div>
+    <h2>Your clients' data stays with you</h2>
+    <p class="lead" style="margin-top:16px">Everything is stored in your own Google Sheet and Google Drive. We don't run a server that holds your clients' details.</p>
+  </div>
+  <div class="grid3" style="grid-template-columns:1fr 1fr;margin-top:0">
+    <div class="card"><h3>Private per client</h3><p>Each client sees only their own data. Every request is checked.</p></div>
+    <div class="card"><h3>Consent built in</h3><p>Clients accept a privacy notice before joining, and the time is recorded. This is in line with India's DPDP Act.</p></div>
+    <div class="card"><h3>PIN sign-in</h3><p>Sign-in locks after five wrong PINs. You can pause a client's access instantly.</p></div>
+    <div class="card"><h3>Templates included</h3><p>A privacy policy template and client consent wording are included, ready for you to fill in.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing" style="background:#f7f8fa"><div class="wrap">
+  <div class="center"><div class="eyebrow">Pricing</div><h2>Simple pricing that grows with your clients</h2><p class="lead">Setup and branding included. Cancel any time.</p>
+    <div class="toggle" role="group" aria-label="Billing period"><button class="on" data-bill="m">Monthly</button><button data-bill="y">Yearly: 2 months free</button></div>
+  </div>
+  <div class="prices">
+    <div class="price"><h3>Starter</h3><div class="per">For coaches starting online</div><div class="amt" data-m="999" data-y="9,990">₹999<small>/month</small></div><div class="per bill">billed monthly</div>
+      <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Up to 10 active clients</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Every feature</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your name, logo and colour</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp support</li></ul>
+      <a class="btn line" href="#contact" data-plan="Starter">Start with Starter</a></div>
+    <div class="price pop"><h3>Pro</h3><div class="per">For full-time coaches</div><div class="amt" data-m="2,499" data-y="24,990">₹2,499<small>/month</small></div><div class="per bill">billed monthly</div>
+      <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Up to 40 active clients</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Everything in Starter</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your meal and workout templates set up for you</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li></ul>
+      <a class="btn blue" href="#contact" data-plan="Pro">Start with Pro</a></div>
+    <div class="price"><h3>Gym</h3><div class="per">For gyms and coaching teams</div><div class="amt" data-m="6,999" data-y="69,990">₹6,999<small>/month</small></div><div class="per bill">billed monthly</div>
+      <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited clients</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Everything in Pro</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A separate dashboard for each trainer</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Onboarding call for your staff</li></ul>
+      <a class="btn line" href="#contact" data-plan="Gym">Talk to us</a></div>
+  </div>
+  <p class="note center">Prices exclude GST. 14-day money-back guarantee on your first payment.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="center"><h2>Questions coaches ask</h2></div>
+  <div class="faq">
+    <details><summary>Do my clients need to download an app?</summary><p>No. They open your link on any phone and can add it to their home screen, where it works like an app. They don't need a Google account either: they sign in with their phone number or email and a PIN.</p></details>
+    <details><summary>Where is my clients' data stored?</summary><p>In a Google Sheet and Google Drive folder in your own Google account. You own it, and you can open the Sheet any time to see or export everything.</p></details>
+    <details><summary>Can I use my own meal plans and workouts?</summary><p>Yes. You build a template plan once (meals with options, a weekly workout split, habits and food rules), and every new client starts from it. You can then change each client's plan separately.</p></details>
+    <details><summary>What happens to client data if I stop?</summary><p>It stays in your Google account. You stop getting updates and support, and nothing is deleted.</p></details>
+    <details><summary>Does it work for online coaching, not just in person?</summary><p>Yes, that's what it's built for. Meal photos, progress photos, set-by-set logs and alerts let you coach clients you rarely see.</p></details>
+    <details><summary>Does it calculate calories?</summary><p>It adds up calories and protein from a food list you control, against the targets you set for each client. It never invents targets: you decide them.</p></details>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <div class="final">
+    <h2>See it with your own clients' plan</h2>
+    <p class="lead">A 15-minute demo on WhatsApp video or Google Meet. We'll set it up with your logo so you can try it yourself.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn white" id="waBtn" href="#contact" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      <a class="btn line" id="mailBtn" href="#contact">Email us</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Kaizen Fit Coach by AdKaizen</span><span>Muscle map artwork: MIT licence, © 2024 My Muscle Contributors</span></div></footer>
+
+<script>
+// ---- Fill these in before publishing ----
+var CONTACT = { whatsapp: '', email: '' }; // whatsapp: country code + number, digits only, e.g. '9198XXXXXXXX'
+// -----------------------------------------
+(function () {
+  var plan = '';
+  function links() {
+    var msg = 'Hi, I\'m a fitness coach and I\'d like a demo of Kaizen Fit Coach' + (plan ? ' (' + plan + ' plan)' : '') + '.';
+    var wa = document.getElementById('waBtn'), mail = document.getElementById('mailBtn');
+    if (CONTACT.whatsapp) wa.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(msg); else wa.style.display = 'none';
+    if (CONTACT.email) mail.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Kaizen Fit Coach demo') + '&body=' + encodeURIComponent(msg); else mail.style.display = 'none';
+  }
+  document.querySelectorAll('[data-plan]').forEach(function (a) { a.addEventListener('click', function () { plan = a.getAttribute('data-plan'); links(); }); });
+  document.querySelectorAll('[data-bill]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var y = b.getAttribute('data-bill') === 'y';
+      document.querySelectorAll('[data-bill]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.amt').forEach(function (el) { el.innerHTML = '₹' + el.getAttribute(y ? 'data-y' : 'data-m') + '<small>/' + (y ? 'year' : 'month') + '</small>'; });
+      document.querySelectorAll('.bill').forEach(function (el) { el.textContent = y ? 'billed yearly: 2 months free' : 'billed monthly'; });
+    });
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  links();
+})();
+</script>
+</body>
+</html>
