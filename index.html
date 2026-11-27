@@ -89,6 +89,26 @@ details p { color: var(--ink2); margin: 10px 0 0; }
 .final .lead { color: rgba(255,255,255,.85); margin: 14px auto 28px; }
 .final .btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
 .final .btn.white { background: #fff; color: var(--blue); }
+.final { text-align: left; }
+#contact { scroll-margin-top: 70px; }
+.book { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; }
+.book-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; color: rgba(255,255,255,.9); font-weight: 600; font-size: 15px; }
+.book-list li::before { content: '✓'; margin-right: 10px; }
+.bform { background: #fff; color: var(--ink); border-radius: 22px; padding: 24px; display: grid; gap: 14px; }
+.bform label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink2); }
+.bform input:not([type=checkbox]), .bform select, .bform textarea { font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; background: #fff; width: 100%; }
+.bform input:focus, .bform select:focus, .bform textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.bform .bad { border-color: #e5484d !important; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bform .agree { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 13px; }
+.agree input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); flex: none; }
+.bform .btn { width: 100%; }
+.bform .btn[disabled] { opacity: .6; cursor: wait; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.bmsg { margin: 0; font-size: 14px; font-weight: 600; min-height: 1em; }
+.bmsg.err { color: #e5484d; } .bmsg.ok { color: var(--green); }
+.done-box { text-align: center; padding: 30px 10px; }
+.done-box h3 { font-size: 22px; margin: 10px 0 6px; }
 footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .center { text-align: center; }
@@ -110,7 +130,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .mon-grid { grid-template-columns: 1fr 1fr; }
   section { padding: 64px 0; }
   .shots .phone { right: 0; }
-  .final { padding: 44px 22px; }
+  .final { padding: 36px 16px; }
+  .book { grid-template-columns: 1fr; gap: 24px; }
+  .row2 { grid-template-columns: 1fr; }
+  .bform { padding: 18px; }
 }
 </style>
 </head>
@@ -262,11 +285,25 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
 <section id="contact" style="padding-top:0"><div class="wrap">
   <div class="final">
-    <h2>See it with your own clients' plan</h2>
-    <p class="lead">A 15-minute demo on WhatsApp video or Google Meet. We'll set it up with your logo so you can try it yourself.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a class="btn white" id="waBtn" href="#contact" target="_blank" rel="noopener">Message us on WhatsApp</a>
-      <a class="btn line" id="mailBtn" href="#contact">Email us</a>
+    <div class="book">
+      <div class="book-txt">
+        <h2>Book a free demo</h2>
+        <p class="lead">15 minutes on WhatsApp video or Google Meet. We'll show it with your logo and your kind of clients, then you can try it yourself.</p>
+        <ul class="book-list"><li>No payment details needed</li><li>We reply within one working day</li><li>Set up in your account the same week</li></ul>
+      </div>
+      <form id="demoForm" class="bform" novalidate>
+        <div class="row2"><label>Your name *<input name="name" autocomplete="name" required maxlength="120"></label><label>Gym or business name<input name="business" autocomplete="organization" maxlength="120"></label></div>
+        <div class="row2"><label>WhatsApp number *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="98765 43210"></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label></div>
+        <div class="row2"><label>City<input name="city" autocomplete="address-level2" maxlength="80"></label>
+          <label>How many clients do you coach?<select name="clients"><option value="">Choose…</option><option>1–10</option><option>11–40</option><option>40+</option><option>I run a gym with trainers</option></select></label></div>
+        <div class="row2"><label>Plan you're interested in<select name="plan"><option value="">Not sure yet</option><option>Starter</option><option>Pro</option><option>Gym</option></select></label>
+          <label>Best time to call<select name="time"><option value="">Any time</option><option>Morning (9–12)</option><option>Afternoon (12–4)</option><option>Evening (4–8)</option></select></label></div>
+        <label>Anything we should know?<textarea name="message" rows="3" maxlength="1000" placeholder="e.g. I coach 25 online clients, mostly fat loss"></textarea></label>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="agree"><input type="checkbox" name="agree" required><span>You can contact me on WhatsApp, phone or email about this demo. My details are used only for that.</span></label>
+        <button class="btn blue" type="submit" id="bSend">Book my demo</button>
+        <p class="bmsg" id="bMsg" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </div></section>
@@ -275,28 +312,41 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Kaizen Fit Coach by AdKaizen</span><span>Muscle map artwork: MIT licence, © 2024 My Muscle Contributors</span></div></footer>
 
 <script>
-// ---- Fill these in before publishing ----
-var CONTACT = { whatsapp: '', email: '' }; // whatsapp: country code + number, digits only, e.g. '9198XXXXXXXX'
-// -----------------------------------------
+// ---- Demo bookings go to the Kaizen CRM as leads ----
+// LEAD_KEY: in the CRM, open the client that should receive these leads -> "Create API key", then paste it here.
+var CRM_URL = 'https://script.google.com/macros/s/AKfycbx6EB2OdR0G_ALa753jCtawTBJqDJpvrKc3ipHGpTo6YASbF9d78AUZNH4ba4ZoHTRzKQ/exec';
+var LEAD_KEY = 'kzl_5e72ea22e5ec43bbb2e0d1f44ca127c88c3bfc9a';
+// -------------------------------------------------------
 (function () {
-  var plan = '';
-  function links() {
-    var msg = 'Hi, I\'m a fitness coach and I\'d like a demo of Kaizen Fit Coach' + (plan ? ' (' + plan + ' plan)' : '') + '.';
-    var wa = document.getElementById('waBtn'), mail = document.getElementById('mailBtn');
-    if (CONTACT.whatsapp) wa.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(msg); else wa.style.display = 'none';
-    if (CONTACT.email) mail.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent('Kaizen Fit Coach demo') + '&body=' + encodeURIComponent(msg); else mail.style.display = 'none';
-  }
-  document.querySelectorAll('[data-plan]').forEach(function (a) { a.addEventListener('click', function () { plan = a.getAttribute('data-plan'); links(); }); });
-  document.querySelectorAll('[data-bill]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var y = b.getAttribute('data-bill') === 'y';
-      document.querySelectorAll('[data-bill]').forEach(function (x) { x.classList.toggle('on', x === b); });
-      document.querySelectorAll('.amt').forEach(function (el) { el.innerHTML = '₹' + el.getAttribute(y ? 'data-y' : 'data-m') + '<small>/' + (y ? 'year' : 'month') + '</small>'; });
-      document.querySelectorAll('.bill').forEach(function (el) { el.textContent = y ? 'billed yearly: 2 months free' : 'billed monthly'; });
-    });
+  var form = document.getElementById('demoForm'), msg = document.getElementById('bMsg'), btn = document.getElementById('bSend');
+  function say(t, kind) { msg.textContent = t; msg.className = 'bmsg ' + (kind || ''); }
+  document.querySelectorAll('[data-plan]').forEach(function (a) { a.addEventListener('click', function () { form.plan.value = a.getAttribute('data-plan'); }); });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = function (n) { return String(form[n].value || '').trim(); };
+    form.querySelectorAll('.bad').forEach(function (el) { el.classList.remove('bad'); });
+    var digits = v('phone').replace(/\D/g, '');
+    if (!v('name')) { form.name.classList.add('bad'); form.name.focus(); return say('Please enter your name.', 'err'); }
+    if (digits.length < 10 || digits.length > 13) { form.phone.classList.add('bad'); form.phone.focus(); return say('Please enter a WhatsApp number with at least 10 digits.', 'err'); }
+    if (v('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { form.email.classList.add('bad'); form.email.focus(); return say('Please check your email address.', 'err'); }
+    if (!form.agree.checked) return say('Please tick the box so we can contact you.', 'err');
+    if (v('website')) return say('Thanks!', 'ok'); // bots fill the hidden field
+    if (!LEAD_KEY) return say('Booking isn\'t switched on yet. Please try again soon.', 'err');
+    var lead = {
+      leadKey: LEAD_KEY, name: v('name'), phone: v('phone'), email: v('email'), city: v('city'),
+      interest: 'Kaizen Fit Coach demo' + (v('plan') ? ' (' + v('plan') + ')' : ''), source: 'website', campaign: 'Kaizen Fit Coach sales page',
+      notes: [v('business') ? 'Business: ' + v('business') : '', v('clients') ? 'Clients: ' + v('clients') : '', v('time') ? 'Best time: ' + v('time') : '', v('message')].filter(Boolean).join('\n'),
+    };
+    btn.disabled = true; say('Sending…');
+    fetch(CRM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok || !j.received && !(j.results && j.results[0] && j.results[0].duplicate)) throw new Error((j && j.error) || 'not saved');
+        form.innerHTML = '<div class="done-box"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#12b76a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><h3>Thanks, ' + v('name').split(' ')[0].replace(/[<>&"]/g, '') + '!</h3><p style="color:var(--ink2);margin:0">We\'ll message you on WhatsApp within one working day to fix a time.</p></div>';
+      })
+      .catch(function () { btn.disabled = false; say('Sorry, that didn\'t go through. Please check your connection and try again.', 'err'); });
   });
   document.getElementById('yr').textContent = new Date().getFullYear();
-  links();
 })();
 </script>
 </body>
