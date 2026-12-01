@@ -4,163 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started · Kaizen Fit Coach</title>
-<meta name="description" content="Set up your Kaizen Fit Coach app in about 15 minutes, step by step.">
+<meta name="description" content="Start using your Kaizen Fit Coach app in 2 minutes.">
 <meta name="theme-color" content="#1d6cff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root { --ink:#0f1012; --muted:#5f6470; --line:#e6e7ea; --soft:#f2f3f5; --bg:#fafbfc; --card:#fff; --blue:#1d6cff; --blue-soft:#e8f0ff; --navy:#0d2f86; --green:#12b76a; --green-soft:#e7f8ef; --amber-soft:#fff4e0; --amber:#8a5300; }
-@media (prefers-color-scheme: dark) { :root { --ink:#eceef2; --muted:#a2a8b4; --line:#2a2f39; --soft:#1b1f27; --bg:#111318; --card:#171a21; --blue-soft:#16264a; --navy:#a9c2ff; --green-soft:#11301f; --amber-soft:#2e2412; --amber:#f2c479; } }
+:root { --ink:#0f1012; --muted:#5f6470; --line:#e6e7ea; --bg:#fafbfc; --card:#fff; --blue:#1d6cff; --blue-soft:#e8f0ff; --navy:#0d2f86; --green-soft:#e7f8ef; --green:#0b7a45; }
+@media (prefers-color-scheme: dark) { :root { --ink:#eceef2; --muted:#a2a8b4; --line:#2a2f39; --bg:#111318; --card:#171a21; --blue-soft:#16264a; --navy:#a9c2ff; --green-soft:#11301f; --green:#6fdca4; } }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 'Plus Jakarta Sans', system-ui, sans-serif; }
 a { color: var(--blue); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-header { padding: 28px 0 8px; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px 48px; }
+header { padding: 28px 0 4px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
 .logo { width: 30px; height: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
 .logo i { background: var(--blue); border-radius: 50%; }
-h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 26px 0 10px; }
+h1 { font-size: clamp(30px, 7vw, 42px); line-height: 1.1; letter-spacing: -0.02em; margin: 24px 0 10px; }
 h1 span { color: var(--blue); }
-.lead { color: var(--muted); font-size: 18px; margin: 0 0 18px; }
-.need { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 22px 0 8px; }
-.need b { display: block; margin-bottom: 6px; }
-.need ul { margin: 0; padding-left: 20px; color: var(--muted); }
-.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
-.toc a { text-decoration: none; background: var(--blue-soft); color: var(--navy); padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
-h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 44px 0 12px; font-weight: 700; }
-.step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin: 14px 0; display: grid; grid-template-columns: 40px 1fr; gap: 14px; scroll-margin-top: 16px; }
-.num { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 800; }
-.step h3 { margin: 6px 0 8px; font-size: 19px; line-height: 1.3; }
-.step p { margin: 6px 0; }
-.step ol, .step ul { margin: 8px 0; padding-left: 20px; }
-.step li { margin: 5px 0; }
-.who { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-left: 6px; vertical-align: 3px; }
-.who.you { background: var(--blue-soft); color: var(--navy); }
-.who.us { background: var(--green-soft); color: var(--green); }
-.ui { font-weight: 700; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
-.tip { background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; margin: 10px 0 4px; }
-.ok { background: var(--green-soft); color: var(--green); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; margin: 10px 0 4px; font-weight: 600; }
-.shot { margin: 12px 0 4px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--soft); }
-.shot img { display: block; width: 100%; height: auto; }
-.shot.phone { max-width: 280px; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.faq { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; }
-.faq summary { cursor: pointer; padding: 14px 18px; font-weight: 700; list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; float: right; color: var(--muted); }
-.faq[open] summary::after { content: '–'; }
-.faq div { padding: 0 18px 14px; color: var(--muted); }
-footer { color: var(--muted); font-size: 14px; padding: 40px 0 50px; text-align: center; }
-@media (max-width: 560px) { .step { grid-template-columns: 1fr; gap: 6px; padding: 18px; } .num { width: 34px; height: 34px; font-size: 15px; } .grid2 { grid-template-columns: 1fr; } }
-@media print { .toc { display: none; } .step { break-inside: avoid; } body { background: #fff; } }
+.lead { color: var(--muted); font-size: 18px; margin: 0 0 22px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 12px 0; display: grid; grid-template-columns: 38px 1fr; gap: 14px; }
+.num { width: 38px; height: 38px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.step h3 { margin: 5px 0 4px; font-size: 18px; line-height: 1.3; }
+.step p { margin: 4px 0; color: var(--muted); }
+.done { background: var(--green-soft); color: var(--green); border-radius: 14px; padding: 14px 18px; margin: 18px 0; font-weight: 600; }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 36px 0 10px; font-weight: 700; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; margin: 8px 0; }
+summary { cursor: pointer; font-weight: 700; }
+details p { margin: 8px 0 2px; color: var(--muted); }
+footer { color: var(--muted); font-size: 14px; margin-top: 36px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>Kaizen Fit Coach</div></header>
 
-<h1>Set up your app in <span>15 minutes</span></h1>
-<p class="lead">Follow these steps once. After that you just open your link and coach. Every step has a "you" or "Kaizen" label, so you always know whose turn it is.</p>
+<h1>You're <span>2 minutes</span> away.</h1>
+<p class="lead">Your app is already made. No downloads and no Google setup.</p>
 
-<div class="need"><b>What you need</b>
-<ul>
-<li>A laptop or computer for steps 1–3. Google's setup screens are hard to use on a phone. After that, your phone is fine.</li>
-<li>A Gmail account. Your clients' data will live in it, and only you can see it.</li>
-<li>Your business name and, if you have one, your logo.</li>
-</ul></div>
+<div class="step"><div class="num">1</div><div>
+<h3>Open the setup link from Kaizen</h3>
+<p>It came on WhatsApp. Keep it private, it's only for you.</p>
+</div></div>
+<div class="step"><div class="num">2</div><div>
+<h3>Choose a password</h3>
+<p>Your business name is already filled in. Type a password (8+ characters) and tap <b>Create coach account</b>.</p>
+</div></div>
+<div class="step"><div class="num">3</div><div>
+<h3>Add your first client</h3>
+<p>Tap <b>Invite client</b>, type their name, and send them the invite link on WhatsApp. They open it and pick a PIN.</p>
+</div></div>
 
-<nav class="toc"><a href="#s1">1. Copy</a><a href="#s2">2. Switch on</a><a href="#s3">3. Send link</a><a href="#s4">4. Your link</a><a href="#s5">5. Sign up</a><a href="#s6">6. Invite clients</a><a href="#daily">Every day</a><a href="#help">Help</a></nav>
+<div class="done">That's it. Tip: add the app to your home screen (browser menu → <b>Add to Home screen</b>) so it opens like a normal app.</div>
 
-<h2>Part 1 · One-time setup</h2>
+<h2>Good to know</h2>
+<details><summary>How do I sign in next time?</summary><p>Open the app from your home screen, or your app link <b>thedigitalkaizen.github.io/KaizenFitCoach/<i>your-name</i></b> (the one Kaizen sent, without the part after the <b>?</b>), and sign in with your password.</p></details>
+<details><summary>I forgot my password</summary><p>Open the same setup link from Kaizen again and choose a new one. Ask Kaizen to send it again if you lost it.</p></details>
+<details><summary>Can I add my logo and colour?</summary><p>Yes: <b>Settings</b> in the app. Your clients see your brand.</p></details>
+<details><summary>Where is my data kept?</summary><p>Privately by Kaizen, in a Sheet and photo folder only for your business. Each client sees only their own data. Ask Kaizen any time for an export.</p></details>
+<details><summary>How many clients can I add?</summary><p>It depends on your plan. You see it under <b>Plan &amp; licence</b> on your home screen.</p></details>
 
-<section class="step" id="s1"><div class="num">1</div><div>
-<h3>Make your own copy <span class="who you">You</span></h3>
-<p>Kaizen has shared a Google Sheet with your Gmail called <b>Kaizen Fit Coach — MASTER</b>. Look for the email from Google.</p>
-<ol>
-<li>Open the Sheet from that email, signed in to <b>your</b> Gmail.</li>
-<li>Click <span class="ui">File</span> → <span class="ui">Make a copy</span>.</li>
-<li>Name it after your business, e.g. <i>Fit With Rahul — App</i>, and click <span class="ui">Make a copy</span>.</li>
-</ol>
-<p>Your copy opens in a new tab. Use this copy from now on, not the shared one.</p>
-</div></section>
-
-<section class="step" id="s2"><div class="num">2</div><div>
-<h3>Switch your app on <span class="who you">You</span></h3>
-<p>In <b>your copy</b>:</p>
-<ol>
-<li>Click <span class="ui">Extensions</span> → <span class="ui">Apps Script</span>. A code page opens. You don't need to touch the code.</li>
-<li>Top right: <span class="ui">Deploy</span> → <span class="ui">New deployment</span>.</li>
-<li>Click the gear icon next to "Select type" and choose <span class="ui">Web app</span>.</li>
-<li>Set <b>Execute as:</b> <span class="ui">Me</span> and <b>Who has access:</b> <span class="ui">Anyone</span>.</li>
-<li>Click <span class="ui">Deploy</span>, then <span class="ui">Authorize access</span>, and choose your Gmail.</li>
-</ol>
-<div class="tip"><b>Google will warn you that it "hasn't verified this app".</b> That's normal: it's your own copy, not a public app. Click <span class="ui">Advanced</span> → <span class="ui">Go to … (unsafe)</span> → <span class="ui">Allow</span>.</div>
-<p>When it says <b>Deployment successfully created</b>, you'll see a <b>Web app URL</b> ending in <code>/exec</code>. Click <span class="ui">Copy</span>.</p>
-</div></section>
-
-<section class="step" id="s3"><div class="num">3</div><div>
-<h3>Send that link to Kaizen <span class="who you">You</span></h3>
-<p>Paste the <b>Web app URL</b> into a WhatsApp message to your Kaizen contact. Also say what short name you'd like, e.g. <i>rahulfit</i>.</p>
-<div class="tip">This long link is just for setup. You and your clients will use a short, clean link instead.</div>
-</div></section>
-
-<section class="step" id="s4"><div class="num">4</div><div>
-<h3>You get your short app link <span class="who us">Kaizen</span></h3>
-<p>Kaizen sets up your link and sends it back on WhatsApp. It looks like this:</p>
-<p class="ok">thedigitalkaizen.github.io/KaizenFitCoach/rahulfit</p>
-<p>This is <b>your app</b>. Bookmark it, and add it to your phone's home screen: in Chrome tap <span class="ui">⋮</span> → <span class="ui">Add to Home screen</span>, or in Safari tap <span class="ui">Share</span> → <span class="ui">Add to Home Screen</span>.</p>
-</div></section>
-
-<section class="step" id="s5"><div class="num">5</div><div>
-<h3>Create your coach account <span class="who you">You</span></h3>
-<ol>
-<li>Open your short link. You'll see <b>Set up your coaching dashboard</b>.</li>
-<li>Enter your business name, your name, and a password (8+ characters). Keep the password safe; it opens all your clients' data.</li>
-<li>Go to <span class="ui">Settings</span> to add your <b>logo</b> and pick your <b>brand colour</b>. Your clients see your brand, not ours.</li>
-</ol>
-<div class="ok">You start on a free 14-day trial with up to 3 clients. Kaizen switches on your plan when you pay.</div>
-<div class="shot"><img src="../img/coach-overview.jpg" alt="The coach dashboard showing every client's last 7 days" loading="lazy"></div>
-</div></section>
-
-<section class="step" id="s6"><div class="num">6</div><div>
-<h3>Invite your clients <span class="who you">You</span></h3>
-<ol>
-<li>Tap <span class="ui">+ Invite client</span>. Enter their name, phone and goal.</li>
-<li>Tap <span class="ui">WhatsApp</span> to send them their private invite link. It works once and expires in 14 days.</li>
-<li>The client opens it, chooses a PIN (4–8 digits), and they're in. There's no app store download.</li>
-<li>Open the client → <span class="ui">Plan</span> to set their calorie and protein targets, meals and workouts.</li>
-</ol>
-<div class="grid2">
-<div class="shot phone"><img src="../img/client-phone.jpg" alt="What a client sees: their daily plan" loading="lazy"></div>
-<div class="shot phone"><img src="../img/client-workout.jpg" alt="A client's workout screen" loading="lazy"></div>
-</div>
-</div></section>
-
-<h2 id="daily">Part 2 · Every day (5 minutes)</h2>
-
-<section class="step"><div class="num">✓</div><div>
-<h3>Your morning check</h3>
-<ul>
-<li><b>Clients</b> tab: each square is one day. Blue means they followed the plan; red means they missed it.</li>
-<li><b>Needs attention</b>: who missed workouts or went quiet. Message these clients today.</li>
-<li><b>Meal reviews</b>: approve or comment on meal photos.</li>
-<li><b>Transformations</b>: new progress photos to compare.</li>
-</ul>
-<div class="shot"><img src="../img/coach-client.jpg" alt="One client's full day" loading="lazy"></div>
-</div></section>
-
-<h2 id="help">Help</h2>
-
-<details class="faq"><summary>A client forgot their PIN</summary><div>Open the client → <span class="ui">Plan</span> → <span class="ui">New invite link</span>, and send it to them. They choose a new PIN from that link.</div></details>
-<details class="faq"><summary>A client stopped paying me</summary><div>Open the client → <span class="ui">Plan</span> → set Status to <span class="ui">Paused</span>. They're signed out straight away, and their history is kept.</div></details>
-<details class="faq"><summary>Where is my clients' data?</summary><div>In <b>your</b> Google account. Numbers and logs are in your copy of the Sheet, and photos are in a Google Drive folder called "<i>Your business</i> — Client Photos". Photos are private, with no share links. Kaizen never sees your clients' names, logs or photos; we only see how many clients you have, for your plan.</div></details>
-<details class="faq"><summary>I can't invite more clients</summary><div>Your plan has a client limit (Trial 3, Starter 10, Pro 40). Pause a client you no longer coach, or ask Kaizen to upgrade you. Check it under <span class="ui">Settings</span> → <span class="ui">Plan &amp; licence</span>.</div></details>
-<details class="faq"><summary>The app says my plan has ended</summary><div>Pay your Kaizen subscription, then tap <span class="ui">I've paid, check again</span>. Nothing is deleted while the app is paused.</div></details>
-<details class="faq"><summary>Should I delete or edit the Sheet?</summary><div>No. Don't rename tabs or add columns; the app reads it in a fixed layout. You can look at it any time. Never delete it, because it holds all your clients' history.</div></details>
-
-<footer>Kaizen Fit Coach by AdKaizen · <a href="../">About the app</a></footer>
+<footer>Need help? Message Kaizen on WhatsApp, the same number that sent you the link.</footer>
 </div>
 </body>
 </html>

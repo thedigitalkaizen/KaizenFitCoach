@@ -15,18 +15,8 @@
   window.KF_ID = c;
   function use(id) { window.KF_API = "https://script.google.com/macros/s/" + id + '/exec'; }
   if (isId.test(c)) { use(c); return; }
-  // short link name: ask the Kaizen panel for this coach's app (remembered on this device)
-  var memo = ''; try { memo = localStorage.getItem('kf_name_' + c) || ''; } catch (e) {}
-  window.KF_READY = fetch("https://script.google.com/macros/s/AKfycbwRcBqqgmeUCQK-7oUhl7-PRv-6Vp3iMZVicda8GzTt85av1dMyVzOX9MefqQDlpbUU/exec", { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ resolve: c }) })
-    .then(function (r) { return r.json(); })
-    .then(function (j) {
-      if (!j.ok || !isId.test(j.id || '')) throw new Error(j.error || 'This link is not set up yet. Please check it with your coach.');
-      try { localStorage.setItem('kf_name_' + c, j.id); } catch (e) {}
-      use(j.id);
-    }, function () {
-      if (memo) { use(memo); return; }
-      throw new Error('Could not reach the server. Check your internet and try again.');
-    });
+  use("AKfycbyjSUPtiYbOAGXQRtwtCjMTIDY1P0CfcM0vWgWsJeEkjuerEtqacSrvUDZ5xRajgg8dWQ"); // short link name: the Kaizen Fit hub, this coach's own space
+  window.KF_TENANT = c;
 })();
 </script>
 <meta charset="utf-8">
@@ -433,7 +423,7 @@ function api(fn) {
       google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e && e.message ? e : new Error(String(e))); })[fn].apply(null, args);
     } else if (window.KF_API) {
       // GitHub Pages version: the coach's own Apps Script web app (text/plain avoids a CORS preflight)
-      fetch(window.KF_API, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+      fetch(window.KF_API, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args, t: window.KF_TENANT || undefined }) })
         .then(function (r) { return r.json(); }).then(function (j) { j.error ? reject(new Error(j.error)) : resolve(j.result); }, function () { reject(new Error('Could not reach the server. Check your internet and try again.')); });
     } else if (window.KF_NOAPP) {
       reject(new Error('This link is missing its coach code. Please open the link your coach sent you.'));
@@ -505,7 +495,8 @@ function bootApp() {
     const invite = r[1];
     document.title = BOOT.business;
     if (BOOT.me && !invite) { BOOT.me.role === 'coach' ? coachStart() : clientStart(); return; }
-    if (!BOOT.coachSet) return setupScreen();
+    const setupKey = new URLSearchParams(location.search).get('key') || '';
+    if (!BOOT.coachSet || (BOOT.hosted && setupKey && !BOOT.me)) return setupScreen(setupKey);
     if (invite) return inviteScreen(invite);
     loginScreen('client');
   }, function (e) { document.getElementById('root').innerHTML = '<div class="auth"><div class="box"><b>Could not load.</b><p class="muted">' + esc(e.message) + '</p><button class="btn blue" onclick="location.reload()">Try again</button></div></div>'; });
@@ -524,16 +515,31 @@ function applyBrand(b) {
   r.setProperty('--st-sky', 'repeating-linear-gradient(135deg, ' + mix(c, .6) + ' 0 5px, ' + mix(c, .75) + ' 5px 10px)');
 }
 function authShell(inner) { document.getElementById('root').innerHTML = '<div class="auth"><div class="box">' + brandHtml() + inner + '</div></div>'; }
-function setupScreen() {
+function setupScreen(key) {
+  const reset = BOOT.coachSet;
+  if (BOOT.hosted && !key) return authShell('<h1>Almost there</h1><p class="muted">Open the <b>setup link</b> Kaizen sent you on WhatsApp to create your coach account.</p><p class="small muted">Already set up? <a href="#" onclick="loginScreen(\'coach\');return false">Sign in</a></p>');
+  if (reset) {
+    authShell('<h1>Choose a new password</h1><p class="muted small">This sets a new coach password. Anyone signed in as the coach is signed out.</p><div class="stack">' +
+      '<label class="f">New coach password (8+ characters)<input id="suP" type="password" autocomplete="new-password"></label><button class="btn blue wide" id="suGo">Save password</button>' +
+      '<p class="small muted">Remember it? <a href="#" onclick="dropKey();loginScreen('coach');return false">Sign in instead</a></p></div>');
+    document.getElementById('suGo').onclick = function () {
+      this.disabled = true;
+      api('coachSetup', '', '', document.getElementById('suP').value, key)
+        .then(function (r) { setToken(r.token); dropKey(); bootApp(); }, function (e) { fail(e); document.getElementById('suGo').disabled = false; });
+    };
+    return;
+  }
   authShell('<h1>Set up your coaching dashboard</h1><p class="muted small">You are the coach. Choose a password — you will use it to sign in and see all your clients.</p><div class="stack">' +
-    '<label class="f">Business name<input id="suB" value="' + esc(BOOT.business) + '"></label><label class="f">Your name (shown on feedback)<input id="suN"></label>' +
+    '<label class="f">Business name<input id="suB" value="' + esc(BOOT.business) + '"></label><label class="f">Your name (shown on feedback)<input id="suN" value="' + esc(BOOT.coach || '') + '"></label>' +
     '<label class="f">Coach password (8+ characters)<input id="suP" type="password" autocomplete="new-password"></label><button class="btn blue wide" id="suGo">Create coach account</button></div>');
   document.getElementById('suGo').onclick = function () {
     this.disabled = true;
-    api('coachSetup', document.getElementById('suB').value, document.getElementById('suN').value, document.getElementById('suP').value)
-      .then(function (r) { setToken(r.token); bootApp(); }, function (e) { fail(e); document.getElementById('suGo').disabled = false; });
+    api('coachSetup', document.getElementById('suB').value, document.getElementById('suN').value, document.getElementById('suP').value, key || '')
+      .then(function (r) { setToken(r.token); dropKey(); bootApp(); }, function (e) { fail(e); document.getElementById('suGo').disabled = false; });
   };
 }
+/** The setup key must not stay in the address bar (or in a home-screen shortcut). */
+function dropKey() { try { const q = new URLSearchParams(location.search); if (q.has('key')) { q.delete('key'); history.replaceState(null, '', location.pathname + (String(q) ? '?' + q : '')); } } catch (e) { /* Apps Script frame */ } }
 function loginScreen(mode) {
   authShell('<h1>Welcome back</h1><p class="muted small">' + (BOOT.coach ? 'Coaching by ' + esc(BOOT.coach) : 'Sign in to continue') + '</p>' +
     '<div class="seg" style="margin-top:14px"><button class="' + (mode === 'client' ? 'on' : '') + '" onclick="loginScreen(\'client\')">I\'m a client</button><button class="' + (mode === 'coach' ? 'on' : '') + '" onclick="loginScreen(\'coach\')">Coach</button></div><div class="stack">' +
@@ -623,7 +629,7 @@ function renderCoach() {
 function coachHomeHtml() {
   const cs = HOME.clients, active = cs.filter(function (c) { return c.status !== 'Paused'; });
   const wk = active.filter(function (c) { return c.week != null; }), avg = wk.length ? Math.round(wk.reduce(function (a, c) { return a + c.week; }, 0) / wk.length) : null;
-  let h = '<div class="pagehead"><div><h2>Clients Overview</h2><div class="crumb">' + active.length + ' active · ' + pretty(HOME.today) + '</div></div><div class="row"><button class="pill" onclick="clientForm()">' + ic('plus') + 'Invite client</button><a class="pill" href="' + esc(HOME.url) + '" target="_blank" rel="noopener">' + ic('sheet') + 'Sheet</a></div></div>';
+  let h = '<div class="pagehead"><div><h2>Clients Overview</h2><div class="crumb">' + active.length + ' active · ' + pretty(HOME.today) + '</div></div><div class="row"><button class="pill" onclick="clientForm()">' + ic('plus') + 'Invite client</button>' + (HOME.url ? '<a class="pill" href="' + esc(HOME.url) + '" target="_blank" rel="noopener">' + ic('sheet') + 'Sheet</a>' : '') + '</div></div>';
   h += licBanner();
   h += '<div class="dash">';
   h += '<div class="card kpi a-q1"><div class="small muted">Active clients</div><div class="big">' + active.length + '</div><div class="small muted">' + cs.filter(function (c) { return !c.joined; }).length + ' invited, not joined</div></div>';
@@ -731,7 +737,7 @@ function settingsHtml() {
     appLinkHtml() +
     licSettingsHtml() +
     '<div class="head" style="margin-top:24px"><h3>Change password</h3></div><div style="display:grid;gap:10px;max-width:420px"><label class="f">Current password<input id="stO" type="password"></label><label class="f">New password<input id="stP" type="password"></label><div><button class="btn sec" onclick="changePw()">Change password</button></div></div></div>' +
-    '<div class="a-right"><div class="card"><div class="head"><h3>Your data</h3></div><p class="small muted">Everything is stored in your own Google Sheet and Drive. Clients can only see their own data.</p><a class="btn sec" href="' + esc(HOME.url) + '" target="_blank" rel="noopener">' + ic('sheet') + 'Open the Sheet</a></div></div></div>';
+    '<div class="a-right"><div class="card"><div class="head"><h3>Your data</h3></div>' + (HOME.hosted ? '<p class="small muted">Everything is stored privately by Kaizen, in a Sheet and Drive folder only for your business. Clients can only see their own data. Ask Kaizen any time for an export.</p>' : '<p class="small muted">Everything is stored in your own Google Sheet and Drive. Clients can only see their own data.</p><a class="btn sec" href="' + esc(HOME.url) + '" target="_blank" rel="noopener">' + ic('sheet') + 'Open the Sheet</a>') + '</div></div></div>';
 }
 function saveBiz() {
   const b = document.getElementById('stB').value, nm = document.getElementById('stN').value;
