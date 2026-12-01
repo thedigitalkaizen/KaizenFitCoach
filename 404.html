@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Kaizen Fit Coach</title>
+<script>
+(function () {
+  var base = "/KaizenFitCoach/", rest = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : '';
+  var name = decodeURIComponent(rest.replace(/\/+$/, '')).toLowerCase();
+  if (/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/.test(name)) {
+    var q = new URLSearchParams(location.search); q.set('c', name);
+    location.replace(base + 'app/?' + q + location.hash);
+  }
+})();
+</script>
+<style>body{margin:0;font:16px/1.6 system-ui,Segoe UI,sans-serif;background:#f4f6fb;color:#0f172a;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}
+div{max-width:380px;text-align:center}a{color:#1d6cff}</style></head>
+<body><div><h1 style="font-size:22px">Page not found</h1><p>Please check the link your coach sent you.</p><p><a href="/KaizenFitCoach/">Kaizen Fit Coach</a></p></div></body></html>

@@ -6,13 +6,27 @@
 <meta name="theme-color" content="#1d6cff">
 <script>
 (function () {
-  var q = new URLSearchParams(location.search), c = q.get('c') || '';
-  if (!/^[\w-]{5,200}$/.test(c)) { c = ''; try { c = localStorage.getItem('kf_last_c') || ''; } catch (e) {} }
-  if (!/^[\w-]{5,200}$/.test(c)) { window.KF_NOAPP = true; return; }
+  var q = new URLSearchParams(location.search), c = (q.get('c') || '').trim(), isId = /^AKfy[\w-]{20,200}$/, isName = /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
+  if (!isId.test(c) && !isName.test(c.toLowerCase())) { c = ''; try { c = localStorage.getItem('kf_last_c') || ''; } catch (e) {} }
+  if (!isId.test(c) && !isName.test(c.toLowerCase())) { window.KF_NOAPP = true; return; }
+  if (!isId.test(c)) c = c.toLowerCase();
   try { localStorage.setItem('kf_last_c', c); } catch (e) {}
-  if (!q.get('c')) { q.set('c', c); try { history.replaceState(null, '', location.pathname + '?' + q); } catch (e) {} }
+  if (q.get('c') !== c) { q.set('c', c); try { history.replaceState(null, '', location.pathname + '?' + q); } catch (e) {} }
   window.KF_ID = c;
-  window.KF_API = "https://script.google.com/macros/s/" + c + '/exec';
+  function use(id) { window.KF_API = "https://script.google.com/macros/s/" + id + '/exec'; }
+  if (isId.test(c)) { use(c); return; }
+  // short link name: ask the Kaizen panel for this coach's app (remembered on this device)
+  var memo = ''; try { memo = localStorage.getItem('kf_name_' + c) || ''; } catch (e) {}
+  window.KF_READY = fetch("https://script.google.com/macros/s/AKfycbwRcBqqgmeUCQK-7oUhl7-PRv-6Vp3iMZVicda8GzTt85av1dMyVzOX9MefqQDlpbUU/exec", { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ resolve: c }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.ok || !isId.test(j.id || '')) throw new Error(j.error || 'This link is not set up yet. Please check it with your coach.');
+      try { localStorage.setItem('kf_name_' + c, j.id); } catch (e) {}
+      use(j.id);
+    }, function () {
+      if (memo) { use(memo); return; }
+      throw new Error('Could not reach the server. Check your internet and try again.');
+    });
 })();
 </script>
 <meta charset="utf-8">
@@ -413,6 +427,7 @@ function confirmBox(title, text, okLabel) {
 // ================================================================ server bridge + session
 function api(fn) {
   const args = Array.prototype.slice.call(arguments, 1);
+  if (window.KF_READY) return window.KF_READY.then(function () { window.KF_READY = null; return api.apply(null, [fn].concat(args)); });
   return new Promise(function (resolve, reject) {
     if (window.google && google.script && google.script.run) {
       google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e && e.message ? e : new Error(String(e))); })[fn].apply(null, args);
