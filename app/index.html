@@ -580,7 +580,7 @@ function privacyNotice(info) {
     '<p><b>Who:</b> ' + biz + (info.coach ? ' (coach: ' + esc(info.coach) + ')' : '') + ' decides how your data is used and is responsible for it.</p>' +
     '<p><b>What we collect:</b> your name, phone or email, goal, the meals, workouts, water, sleep and steps you log, body measurements, and the meal and progress photos you choose to upload.</p>' +
     '<p><b>Why:</b> only to plan and review your coaching. It is not sold, shared for advertising, or used for anything else.</p>' +
-    '<p><b>Where:</b> in your coach\'s Google Sheet and Google Drive. Only your coach can see it. Other clients cannot. Photos have location data removed before upload.</p>' +
+    '<p><b>Where:</b> ' + (BOOT.hosted ? 'stored privately by Kaizen (the company that runs this app) in a Google Sheet and Drive folder only for your coach. Kaizen does not use or share it.' : 'in your coach\'s Google Sheet and Google Drive.') + ' Only your coach can see it. Other clients cannot. Photos have location data removed before upload.</p>' +
     '<p><b>Your rights:</b> you can ask to see, correct or delete your data, or withdraw this consent, at any time. Withdrawing ends your access to the app.' + (p.contact ? ' Contact: <b>' + esc(p.contact) + '</b>.' : ' Ask your coach.') + '</p>' +
     '<p><b>How long:</b> while you are a client. Ask your coach to delete it when you stop.</p>' +
     (p.link ? '<p><a href="' + esc(p.link) + '" target="_blank" rel="noopener">Read the full privacy policy</a></p>' : '') +
